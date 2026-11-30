@@ -38,7 +38,7 @@
 
         <main class="flex-1 bg-gray-50 p-6">
 
-            <header class="bg-white rounded-xl shadow-sm p-4 flex justify-end items-centre mb-6">
+            <header class="bg-gray-100 rounded-xl shadow-sm p-4 flex justify-end items-centre mb-6">
                 <div class="flex items-centre gap-3">
 
                     <div class="text-right">
@@ -61,6 +61,24 @@
                 <p class="text-green-800 text-lg">
                     Gérez facilement vos Plantes et suivez votre stock
                 </p>
+            </section>
+            <!-- Cartes des statistiques -->
+            <section class="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
+                <!-- Nombre de références -->
+                <div class="bg-gray-100 rounded-xl shadow-sm p-6">
+                    <p class=" text-gray-500 mb-2">Références</p>
+                    <h2 id="total-references" class="text-3xl font-bold text-green-900">00</h2>
+                </div>
+                <!-- Qunatité total -->
+                <div class="bg-gray-100 rounded-xl shadow-sm p-6">
+                    <p class="text-gray-500 mb-2">Qunatité totale</p>
+                    <h2 id="total-quantity" class="text-3xl font-bold text-green-900">00</h2>
+                </div>
+                <!-- Valeur totale du stock -->
+                <div class="bg-gray-100 rounded-xl shadow-sm p-6">
+                    <p class="text-gray-500 mb-2">Valeur totale</p>
+                    <h2 id="total-value" class="text-3xl font-bold text-green-900">00</h2>
+                </div>
 
             </section>
 
