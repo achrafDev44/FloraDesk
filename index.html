@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FloraDesk - Gestion de pépinière</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+    <div class="min-h-screen flex">
+      
+        <aside class="w-64 bg-green-950 text-white min-h-screen p-5">
+
+            <div class="bg-green-100 rounded-xl p-2 mb-8">
+                <img
+                    src="./images/floradesk-logo.png"
+                    alt="Logo FloraDesk" 
+                    class="w-40 mx-auto">
+            </div>
+
+            <nav class="flex flex-col gap-3">
+
+                <a href="#dashboard" class="bg-green-700 rounded-lg p-3">
+                    Tableau de bord
+                </a>
+
+                 <a href="#plantes" class="hover:bg-green-800 rounded-lg p-3">
+                   Plantes
+                </a>
+
+                <a href="#meteo" class="hover:bg-green-800 rounded-lg p-3">
+                   Météo
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="flex-1 bg-gray-50 p-6">
+
+            <header class="bg-white rounded-xl shadow-sm p-4 flex justify-end items-centre mb-6">
+                <div class="flex items-centre gap-3">
+
+                    <div class="text-right">
+                        <p class="font-semibold text-gray-800">Administrateur</p>
+                    </div>
+
+                    <img 
+                        src="./images/logo A.G.jpeg" 
+                        alt="Photo de profil de l'Administrateur"
+                        class="w-10 h-10 rounded-full object-cover">
+
+                </div>
+
+            </header>
+
+            <section id="dashboard" class="bg-green-100 rounded-xl p-8 mb-6">
+                <h1 class="text-3xl font-bold text-green-950 mb-3">
+                    Bienvenue sur FloraDesk 🌿 
+                </h1>
+                <p class="text-green-800 text-lg">
+                    Gérez facilement vos Plantes et suivez votre stock
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <script type="module" src="./js/main.js"></script>   
+</body>
+</html>
