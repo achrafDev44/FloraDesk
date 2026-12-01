@@ -1,4 +1,6 @@
 let plants = [];
+let currentPage = 1;
+const plantsPage =9;
 async function loadPlants() {
     try{
         const response = await fetch("./data/plants.json");
@@ -12,35 +14,90 @@ async function loadPlants() {
 }
 loadPlants();
 // function pour afficher les plantes
-function displayPlants() {
+function displayPlants(donnees, page, size) {
+    if (!donnees) {
+        donnees = plants;
+    }
+    if(!page){
+        page = 1;
+    }
+    if (!size) {
+        size = plantsPage
+    }
+    let skipElements = (page - 1) * size;
+    let takeElements = skipElements + size;
+    let plantsDiplay= donnees.slice(skipElements, takeElements)
     const container = document.querySelector("#plants-container")
     container.innerHTML="";
-    plants.forEach(plant =>{
+    plantsDiplay.forEach(plant =>{
         container.innerHTML += `
             <div class="bg-white rounded-xl shadow-sm overflow-hidden">
                 <img 
                     src="${plant.image}"
                     alt="${plant.name}"
-                    class="w-full h-48 object-cover">
+                    class="w-full h-32 object-cover">
 
-                <div class="p-4">
-                    <h3 class="text-xl font-bold text-green-950 mb-1">
+                <div class="p-3">
+                    <h3 class="text-base font-bold text-green-950 mb-1">
                         ${plant.name}
                     </h3>
-                    <p class="text-xl font-bold text-green-950 mb-1">
+                    <p class="text-gray-500 italic mb-3">
                        ScientificName : ${plant.scientificName}
                     </p>
-                    <p class="text-xl font-bold text-green-950 mb-1">
+                    <p class="text-green-800 mb-2">
                         Catégory : ${plant.category}
                     </p>
-                    <p class="text-xl font-bold text-green-950 mb-1">
+                    <p class="text-gray-700 mb-2">
                         Quantité : ${plant.quantity}
                     </p>
-                    <p class="text-xl font-bold text-green-950 mb-1">
+                    <p class="font-bold text-green-900">
                         ${plant.price} DH
                     </p>
                 </div>
             </div>`
     })
+    renderPagination(donnees, page, size,(nouvellePage)=>{
+        displayPlants(donnees, nouvellePage, size)
+    })
+}
 
+// function pour afficher les buttons de paginations 
+function renderPagination(donnees, page, size, afficherPage){
+    
+    let totalPages = Math.ceil(donnees.length / size);
+    const pagination = document.getElementById("pagination");
+    pagination.innerHTML= "";
+    // creer le button precedent
+    if (page > 1) {
+        const prevBtn = document.createElement("button")
+        prevBtn.textContent = "<";
+        prevBtn.addEventListener("click" ,()=>{
+            afficherPage(page - 1)
+        })
+        prevBtn.className = "bg-green-700 text-white px-4 py-2 rounded"
+        pagination.appendChild(prevBtn)
+    }
+    // creer les buttons des numeros de page
+    for(let i = 1; i <= totalPages; i++){
+        const button = document.createElement("button")
+        button.textContent= i;
+        // afficher le page selectionner au clic
+        button.addEventListener("click",() =>{
+            afficherPage(i)
+        })
+        button.className = "bg-green-700 text-white px-4 py-2 rounded"
+        pagination.appendChild(button)
+    }
+        // creer le button suivant
+        if (page < totalPages) {
+           const nextBtn = document.createElement("button")
+           nextBtn.textContent = ">";
+           nextBtn.addEventListener("click" ,()=>{
+            afficherPage(page + 1)
+        })
+        nextBtn.className = "bg-green-700 text-white px-4 py-2 rounded"
+        pagination.appendChild(nextBtn)
+
+        }
+    
 }
