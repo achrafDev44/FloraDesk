@@ -120,9 +120,91 @@
                 </p>
             </section>
 
+            <!-- Modal d'ajout et modification -->
+            <div id="plant-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+
+                <div class="bg-white rounded-xl p-6 w-full max-w-2xl">
+
+                    <h2
+                        id="modal-title"
+                        class="text-2xl font-bold mb-5">
+                        Ajouter une plante
+                    </h2>
+
+                    <form 
+                        id="plant-form"
+                        class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div>
+                            <label for="plant-name">Nom de la plante</label>
+                            <input type="text" id="plant-name" class="border rounded-lg p-2 w-full" required>
+                        </div>
+
+                        <div>
+                            <label for="scientific-name">Nom scientifique</label>
+                            <input type="text" id="scientific-name" class="border rounded-lg p-2 w-full" required>
+                        </div>
+
+                        <div>
+                            <label for="plant-category">Catégorie</label>
+                            <select id="plant-category" class="border rounded-lg p-2 w-full" required>
+                                <option value="">Choisir une catégorie</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="plant-exposition">Exposition</label>
+                            <input type="text" id="plant-exposition" class="border rounded-lg p-2 w-full" required>
+                        </div>
+
+                        <div>
+                            <label for="plan-quantity">Quantité</label>
+                            <input type="number" id="plan-quantity"     class="border rounded-lg p-2 w-full" min="0">
+                        </div>
+
+                        <div>
+                            <label for="plan-price">Price DH</label>
+                            <input type="number" id="plan-price"     class="border rounded-lg p-2 w-full" min="0">
+                        </div>
+
+                        <div>
+                            <label for="plan-image">URL de l'image</label>
+                            <input type="url" id="plan-image"     class="border rounded-lg p-2 w-full" min="0">
+                        </div>
+
+                        <!-- butons -->
+                        <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+                            <button 
+                                type="button" 
+                                id="close-modal-btn"
+                                class="bg-gray-200 px-4 py-2 rounded-lg">
+                                Annuler
+                            </button>
+
+                            <button 
+                                type="submit" 
+                                class="bg-gray-200 px-4 py-2 rounded-lg">
+                                Enregistrer
+                            </button>
+
+                        </div>
+
+                        
+                    </form>
+
+                </div>
+
+            </div>
+
+
         </main>
 
     </div>
-    
+<script type="module" src="./js/plants.js"></script>   
 </body>
 </html>
