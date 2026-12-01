@@ -89,7 +89,35 @@
                         <option value="quantity-desc">Quantité décroissante</option>
                     </select>
                 </div>
+            </section>
+            <!-- liste des plantes -->
+            <section>
+               <!-- titre et nombre de plantes  -->
+                <div class="flex justify-between items-center mb-5">
 
+                    <h2 class="text-xl" font-bold text-green-950>
+                        Toutes les plantes
+                    </h2>
+
+                    <button 
+                        id="add-plant-btn"
+                        class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-lg">
+                            Ajouter une plante
+                    </button>
+                </div>
+
+                <div
+                    id="palnts-container"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- les cartes -->
+                </div>
+
+                <p 
+                    id="empty-message"
+                    class="hidden text-center text-gray-500 py-10 col-span-full">
+                        Aucune plante trouvée
+
+                </p>
             </section>
 
         </main>
