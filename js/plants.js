@@ -1,17 +1,25 @@
+import { getPlants, savePlants } from "./storage.js";
 export let plants = [];
 let currentPage = 1;
 const plantsPage =9;
+// function pour charger les plants
 async function loadPlants() {
     try{
-        const response = await fetch("./data/plants.json");
-        const data = await response.json()
-        plants = data.plants;
+        // verifier si les plantes dans localstorage
+        const savedPlants = getPlants()
+        if (savedPlants) {
+            plants = savedPlants
+        }else {
+            const response = await fetch("./data/plants.json");
+            const data = await response.json()
+            plants = data.plants;
+            savePlants(plants);
+        }
         displayPlants();
-        console.log(plants)
     }catch(error){
         console.log("Erreur de chargement :",error)
     }
-}
+}    
 loadPlants();
 // function pour afficher les plantes
  export function displayPlants(donnees, page, size) {
