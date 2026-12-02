@@ -1,4 +1,4 @@
-let plants = [];
+export let plants = [];
 let currentPage = 1;
 const plantsPage =9;
 async function loadPlants() {
@@ -14,7 +14,7 @@ async function loadPlants() {
 }
 loadPlants();
 // function pour afficher les plantes
-function displayPlants(donnees, page, size) {
+ export function displayPlants(donnees, page, size) {
     if (!donnees) {
         donnees = plants;
     }
