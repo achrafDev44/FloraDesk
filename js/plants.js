@@ -41,6 +41,35 @@ const closeModalBtn = document.getElementById("close-modal-btn")
 closeModalBtn.addEventListener("click",()=>{
     plantModal.classList.add("hidden")
 })
+
+// recuperer le formulaire
+const plantForm = document.getElementById("plant-form")
+plantForm.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    // recuperer les valeurs
+    const name = document.getElementById("plant-name").value;
+    const scientificName = document.getElementById("scientific-name").value;
+    const category = document.getElementById("plant-category").value;
+    const exposition = document.getElementById("plant-exposition").value;
+    const quantity = Number(document.getElementById("plant-quantity").value);
+    const price = Number(document.getElementById("plant-price").value);
+    const image = document.getElementById("plant-image").value;
+
+    // creer un nouvel objet plante
+    const newPlant = {
+        id:plants.length,
+        name: name,
+        scientificName: scientificName,
+        category: category,
+        quantity: quantity,
+        price: price,
+        image: image
+    }
+    plants.push(newPlant)
+    savePlants(plants)
+    displayPlants()
+    plantModal.classList.add("hiddeen");
+})
 // function pour afficher les plantes
 export function displayPlants(donnees, page, size) {
     if (!donnees) {
