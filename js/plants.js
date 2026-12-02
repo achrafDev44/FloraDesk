@@ -110,8 +110,21 @@ export function displayPlants(donnees, page, size) {
                     <p class="font-bold text-green-900">
                         ${plant.price} DH
                     </p>
+                    <button 
+                        class="edit-plant-btn bg-green-600 text-white px-3 py-2 rounded-lg mt-3"
+                        data-id="${plant.id}">
+                        Modifier
+                    </button>    
                 </div>
             </div>`
+    })
+    // recuperer  tous les buttons modifier
+    const editButtons= document.querySelectorAll(".edit-plant-btn")
+    editButtons.forEach(button=>{
+        button.addEventListener("click",()=>{
+            const id = button.dataset.id;
+            console.log(id)
+        })
     })
     renderPagination(donnees, page, size,(nouvellePage)=>{
         displayPlants(donnees, nouvellePage, size)
