@@ -22,11 +22,17 @@ async function loadPlants() {
 }    
 loadPlants();
 
+// function pour reinitialiser le formulaire
+function resetFormulaire(){
+    document.getElementById("plant-form").reset();
+}
+
 // recuperer le button ajouter une plante
 const addPlantBtn = document.getElementById("add-plant-btn")
 // recuperer le modal
 const plantModal = document.getElementById("plant-modal")
 addPlantBtn.addEventListener("click",()=>{
+    resetFormulaire();
     plantModal.classList.remove("hidden")
 }) 
 
@@ -36,7 +42,7 @@ closeModalBtn.addEventListener("click",()=>{
     plantModal.classList.add("hidden")
 })
 // function pour afficher les plantes
- export function displayPlants(donnees, page, size) {
+export function displayPlants(donnees, page, size) {
     if (!donnees) {
         donnees = plants;
     }
