@@ -161,6 +161,22 @@ export function displayPlants(donnees, page, size) {
             document.getElementById("modal-title").textContent = "Modifier une plante"
         })
     })
+    // recuperer tous les buttons supprimer
+    const deleteButtons = document.querySelectorAll(".delete-plant-btn")
+
+    deleteButtons.forEach(button =>{
+        button.addEventListener("click",()=>{
+            const id = button.dataset.id;
+            const confirmation = confirm("Tu peux supprimer cette plante")
+            if (confirmation) {
+               const plantIndex= plants.findIndex(plant=>plant.id == id);
+               // trouver la position 
+                plants.splice(plantIndex, 1)
+                savePlants(plants)
+                displayPlants();
+            }
+        })
+    })
     renderPagination(donnees, page, size,(nouvellePage)=>{
         displayPlants(donnees, nouvellePage, size)
     })
