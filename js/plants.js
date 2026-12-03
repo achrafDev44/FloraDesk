@@ -124,6 +124,11 @@ export function displayPlants(donnees, page, size) {
                         class="edit-plant-btn bg-green-600 text-white px-3 py-2 rounded-lg mt-3"
                         data-id="${plant.id}">
                         Modifier
+                    </button>   
+                    <button 
+                        class="delete-plant-btn bg-red-600 text-white px-3 py-2 rounded-lg mt-3"
+                        data-id="${plant.id}">
+                        Supprimer
                     </button>    
                 </div>
             </div>`
