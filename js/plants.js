@@ -1,4 +1,6 @@
 import { getPlants, savePlants } from "./storage.js";
+import { validerPlante } from "./validation.js";
+
 export let plants = [];
 let currentPage = 1;
 const plantsPage =9;
@@ -57,6 +59,28 @@ plantForm.addEventListener("submit",(event)=>{
     const quantity = Number(document.getElementById("plant-quantity").value);
     const price = Number(document.getElementById("plant-price").value);
     const image = document.getElementById("plant-image").value;
+
+    // verifier les donnees du formulaire
+    const erreurs = validerPlante({
+        name: name,
+        category: category,
+        exposition: exposition,
+        quantity: quantity,
+        price: price,
+        image: image
+    })
+    // afficher les erreurs
+    document.getElementById("error-name").textContent = erreurs.name || "";
+    document.getElementById("error-category").textContent = erreurs.category || "";
+    document.getElementById("error-exposition").textContent = erreurs.exposition || "";
+    document.getElementById("error-quantity").textContent = erreurs.quantity || "";
+    document.getElementById("error-price").textContent = erreurs.price || "";
+    document.getElementById("error-image").textContent = erreurs.image || "";
+    // verifier erreurs existe
+    if (erreurs.name || erreurs.category || erreurs.exposition || erreurs.quantity || erreurs.price || erreurs.image) {
+        console.log(erreurs)
+        return
+    }
 
     // creer un nouvel objet plante
     const newPlant = {
@@ -218,6 +242,5 @@ function renderPagination(donnees, page, size, afficherPage){
         nextBtn.className = "bg-green-700 text-white px-4 py-2 rounded"
         pagination.appendChild(nextBtn)
 
-        }
-    
+        }   
 }
