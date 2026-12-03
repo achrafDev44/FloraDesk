@@ -1,20 +1,87 @@
+import { getPlants, savePlants } from "./storage.js";
 export let plants = [];
 let currentPage = 1;
 const plantsPage =9;
+// function pour charger les plants
 async function loadPlants() {
     try{
-        const response = await fetch("./data/plants.json");
-        const data = await response.json()
-        plants = data.plants;
+        // verifier si les plantes dans localstorage
+        const savedPlants = getPlants()
+        if (savedPlants) {
+            plants = savedPlants
+        }else {
+            const response = await fetch("./data/plants.json");
+            const data = await response.json()
+            plants = data.plants;
+            savePlants(plants);
+        }
         displayPlants();
-        console.log(plants)
     }catch(error){
         console.log("Erreur de chargement :",error)
     }
-}
+}    
 loadPlants();
+
+// function pour reinitialiser le formulaire
+function resetFormulaire(){
+    document.getElementById("plant-form").reset();
+}
+
+// recuperer le button ajouter une plante
+const addPlantBtn = document.getElementById("add-plant-btn")
+// recuperer le modal
+const plantModal = document.getElementById("plant-modal")
+addPlantBtn.addEventListener("click",()=>{
+    resetFormulaire();
+    document.getElementById("modal-title").textContent= "Ajouter une plante"
+    plantModal.classList.remove("hidden")
+}) 
+
+// recuperer le button annuler
+const closeModalBtn = document.getElementById("close-modal-btn")
+closeModalBtn.addEventListener("click",()=>{
+    plantModal.classList.add("hidden")
+})
+
+// recuperer le formulaire
+const plantForm = document.getElementById("plant-form")
+// stocker l'identifiant 
+let editPlantId = null;
+plantForm.addEventListener("submit",(event)=>{
+    event.preventDefault();
+    // recuperer les valeurs
+    const name = document.getElementById("plant-name").value;
+    const scientificName = document.getElementById("scientific-name").value;
+    const category = document.getElementById("plant-category").value;
+    const exposition = document.getElementById("plant-exposition").value;
+    const quantity = Number(document.getElementById("plant-quantity").value);
+    const price = Number(document.getElementById("plant-price").value);
+    const image = document.getElementById("plant-image").value;
+
+    // creer un nouvel objet plante
+    const newPlant = {
+        id: editPlantId === null ? plants.length : editPlantId,
+        name: name,
+        scientificName: scientificName,
+        category: category,
+        quantity: quantity,
+        price: price,
+        image: image
+    }
+    // verifier si on ajoute ou modifier
+    if (editPlantId === null){
+        plants.push(newPlant)
+    }else{
+        const plantIndex = plants.findIndex(plant => plant.id == editPlantId)
+        plants[plantIndex]= newPlant;
+    }
+
+    savePlants(plants)
+    displayPlants()
+    plantModal.classList.add("hidden");
+})
 // function pour afficher les plantes
- export function displayPlants(donnees, page, size) {
+export function displayPlants(donnees, page, size) {
     if (!donnees) {
         donnees = plants;
     }
@@ -53,14 +120,67 @@ loadPlants();
                     <p class="font-bold text-green-900">
                         ${plant.price} DH
                     </p>
+                    <button 
+                        class="edit-plant-btn bg-green-600 text-white px-3 py-2 rounded-lg mt-3"
+                        data-id="${plant.id}">
+                        Modifier
+                    </button>   
+                    <button 
+                        class="delete-plant-btn bg-red-600 text-white px-3 py-2 rounded-lg mt-3"
+                        data-id="${plant.id}">
+                        Supprimer
+                    </button>    
                 </div>
             </div>`
+    })
+    // recuperer  tous les buttons modifier
+    const editButtons= document.querySelectorAll(".edit-plant-btn")
+    editButtons.forEach(button=>{
+        button.addEventListener("click",()=>{
+            const id = button.dataset.id;
+            const plantToEdit = plants.find(plant =>plant.id == id)
+            editPlantId = id;
+            // afficher les informations direct quand clic modifier
+            document.getElementById("plant-name").value = plantToEdit.name;
+
+            document.getElementById("scientific-name").value = plantToEdit.scientificName;
+            
+            document.getElementById("plant-category").value = plantToEdit.category;
+
+            document.getElementById("plant-exposition").value = plantToEdit.exposition;
+
+            document.getElementById("plant-quantity").value = plantToEdit.quantity;
+
+            document.getElementById("plant-price").value = plantToEdit.price;
+
+            document.getElementById("plant-image").value = plantToEdit.image;
+
+
+            // ouvrir le modal
+            plantModal.classList.remove("hidden")
+            document.getElementById("modal-title").textContent = "Modifier une plante"
+        })
+    })
+    // recuperer tous les buttons supprimer
+    const deleteButtons = document.querySelectorAll(".delete-plant-btn")
+
+    deleteButtons.forEach(button =>{
+        button.addEventListener("click",()=>{
+            const id = button.dataset.id;
+            const confirmation = confirm("Tu peux supprimer cette plante")
+            if (confirmation) {
+               const plantIndex= plants.findIndex(plant=>plant.id == id);
+               // trouver la position 
+                plants.splice(plantIndex, 1)
+                savePlants(plants)
+                displayPlants();
+            }
+        })
     })
     renderPagination(donnees, page, size,(nouvellePage)=>{
         displayPlants(donnees, nouvellePage, size)
     })
 }
-
 // function pour afficher les buttons de paginations 
 function renderPagination(donnees, page, size, afficherPage){
     

@@ -11,7 +11,7 @@ export function handleFilter() {
 
     const filteredPlants = plants.filter((plant)=>{
 
-        const matchInput = plant.name.toLowerCase().includes(searchString)
+        const matchInput = plant.name.toLowerCase().includes(searchString) ||  plant.scientificName.toLowerCase().includes(searchString)
         let matchCategory = false;
         if (category === "") {
             matchCategory = true;
