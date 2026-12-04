@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FloraDesk - Gestion de pépinière</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="/images/floradesk-logo.png">
 </head>
 <body class="bg-gray-100">
     <div class="min-h-screen flex">
@@ -34,14 +35,16 @@
 
         <main class="flex-1 bg-gray-50 p-6">
 
-            <header class="bg-gray-100 rounded-xl shadow-sm p-4 flex justify-end items-center mb-6">
-                <div class="flex items-center gap-3">
+            <header class="bg-white rounded-xl shadow-sm p-4 flex justify-between items-center mb-6">
+
+                    <h1 class="text-2xl font-bold text-green-950">
+                        Tableau de bord 
+                    </h1>
+                
                     <img 
                         src="./images/logo A.G.jpeg" 
                         alt="Photo de profil de l'Administrateur"
                         class="w-10 h-10 rounded-full object-cover">
-
-                </div>
 
             </header>
 
@@ -73,8 +76,6 @@
             <section class="bg-red-50 border border-red-200 rounded-xl p-5 mb-6">
 
                 <div class="flex items-center gap-3">
-                   <!-- Icone d'alerte -->
-                    <span class="text-2xl"></span>
                     <!-- Message d'alerte -->
                     <div>
                         <h2 class="text-lg font-bold text-red-800">Stock critique</h2>

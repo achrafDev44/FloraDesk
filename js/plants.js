@@ -133,7 +133,7 @@ export function displayPlants(donnees, page, size) {
                         ${plant.name}
                     </h3>
                     <p class="text-gray-500 italic mb-3">
-                       ScientificName : ${plant.scientificName}
+                       ${plant.scientificName}
                     </p>
                     <p class="text-green-800 mb-2">
                         Catégory : ${plant.category}
