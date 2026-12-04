@@ -56,7 +56,7 @@ plantForm.addEventListener("submit",(event)=>{
     const scientificName = document.getElementById("scientific-name").value;
     const category = document.getElementById("plant-category").value;
     const exposition = document.getElementById("plant-exposition").value;
-    const quantity = Number(document.getElementById("plant-quantity").value);
+    const quantity = document.getElementById("plant-quantity").value;
     const price = Number(document.getElementById("plant-price").value);
     const image = document.getElementById("plant-image").value;
 
@@ -133,7 +133,7 @@ export function displayPlants(donnees, page, size) {
                         ${plant.name}
                     </h3>
                     <p class="text-gray-500 italic mb-3">
-                       ScientificName : ${plant.scientificName}
+                       ${plant.scientificName}
                     </p>
                     <p class="text-green-800 mb-2">
                         Catégory : ${plant.category}
