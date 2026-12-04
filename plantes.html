@@ -29,10 +29,6 @@
                    Plantes
                 </a>
 
-                <a href="#meteo" class="hover:bg-green-800 rounded-lg p-3">
-                   Météo
-                </a>
-
             </nav>
 
         </aside>
@@ -50,6 +46,40 @@
                 </a>
 
             </header>
+
+            <section class="bg-white rounded-xl shadow-sm p-6 mb-6">
+
+                <h2 class="text-xl font-bold        text-green-950 mb-4">
+                    Météo de la ville
+                </h2>
+
+                <select id="city-select" class="border rounded-lg p-2 w-full">
+                    <option value="">Choisir une ville</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Youssoufia">Youssoufia</option>
+                    <option value="Nador">Nador</option>
+                    <option value="Safi">Safi</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Agadir">Agadir</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Meknès">Meknès</option>
+                </select>
+
+                <div id="weather-result" class="mt-4">
+
+                    <p id="temperature"></p>
+
+                    <p id="wind-speed"></p>
+
+                    <p id="precipitation"></p>
+
+                    <p id="weather-advice" class="font-bold text-green-800 mt-2"></p>
+
+                    <p id="weather-error" class="text-red-600 mt-3"></p>
+                 
+                </div>
+
+            </section>
             <!-- Recherche et Filtres des plantes -->
             <section class="bg-white rounded-xl shadow-sm p-6 mb-6">
 
@@ -209,6 +239,8 @@
             </div>
         </main>
     </div>
-<script type="module" src="./js/recherche.js"></script>   
+<script type="module" src="./js/recherche.js"></script>
+<script type="module" src="./js/meteo.js"></script>
+
 </body>
 </html>
