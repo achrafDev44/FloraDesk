@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Les plantes - FloraDesk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="icon" type="image/png" href="/images/floradesk-logo.png">
+</head>
+<body class="bg-gray-100">
+
+    <div class="min-h-screen flex">
+
+        <aside class="w-64 bg-green-950 text-white min-h-screen p-5">
+
+            <div class="bg-green-100 rounded-xl p-2 mb-8">
+                <img
+                    src="./images/floradesk-logo.png"
+                    alt="Logo FloraDesk" 
+                    class="w-40 mx-auto">
+            </div>
+
+            <nav class="flex flex-col gap-3">
+
+                <a href="index.html" class="hover:bg-green-800 rounded-lg p-3">
+                    Tableau de bord
+                </a>
+
+                 <a href="plantes.html" class="bg-green-700 rounded-lg p-3">
+                   Plantes
+                </a>
+
+            </nav>
+
+        </aside>
+
+        <main class="flex-1 p-6">
+
+            <header class="bg-white rounded-xl shadow-sm p-4 flex justify-between items-center mb-6">
+
+                <h1 class="text-2xl font-bold text-green-950">
+                    Les plantes 
+                </h1>
+
+                <a href="index.html" class="text-green-800 hover:underline">
+                    Retour 
+                </a>
+
+            </header>
+
+            <section class="bg-white rounded-xl shadow-sm p-6 mb-6">
+
+                <h2 class="text-xl font-bold text-green-950 mb-4">
+                    Météo de la ville
+                </h2>
+
+                <select id="city-select" class="border rounded-lg p-2 w-full">
+                    <option value="">Choisir une ville</option>
+                    <option value="Rabat">Rabat</option>
+                    <option value="Youssoufia">Youssoufia</option>
+                    <option value="Nador">Nador</option>
+                    <option value="Safi">Safi</option>
+                    <option value="Casablanca">Casablanca</option>
+                    <option value="Agadir">Agadir</option>
+                    <option value="Marrakech">Marrakech</option>
+                    <option value="Meknès">Meknès</option>
+                </select>
+
+                <div id="weather-result" class="mt-4">
+
+                    <p id="temperature"></p>
+
+                    <p id="wind-speed"></p>
+
+                    <p id="precipitation"></p>
+
+                    <p id="weather-advice" class="font-bold text-green-800 mt-2"></p>
+
+                    <p id="weather-error" class="text-red-600 mt-3"></p>
+                 
+                </div>
+
+            </section>
+            <!-- Recherche et Filtres des plantes -->
+            <section class="bg-white rounded-xl shadow-sm p-6 mb-6">
+
+                <h2 class="text-xl font-bold text-green-950 mb-4">
+                    Rechercher une plante
+                </h2>
+                <!-- Bare recherche et filtres -->
+                <div>
+
+                    <input 
+                        type="text" 
+                        id="search-plant"
+                        placeholder="Rechercher une plante..."
+                        class="border border-gray-300 rounded-lg p-3 w-full">
+
+                    <select 
+                        id="filter-category"
+                        class="border border-gray-300 rounded-lg p-3 w-full">
+                    
+                        <option value="">Toutes les catégories</option>
+                        <option value="Aromatique">Aromatique</option>
+                        <option value="Plante d'intérieur">Plante d'intérieur</option>
+                        <option value="Arbre fruitier">Arbre fruitier</option>
+                        <option value="Succulente">Succulente</option>
+                        <option value="Plante ornementale">Plante ornementale</option>
+                    </select>
+
+                    <select
+                        id="sort-plants" 
+                        class="border border-gray-300 rounded-lg p-3 w-full">
+
+                        <option value="">Trir par</option>
+                        <option value="name-asc">Nom (A à Z)</option>
+                        <option value="name-desc">Nom (Z à A)</option>
+                        <option value="price-asc">Prix croissant</option>
+                        <option value="price-desc">Prix décroissant</option>
+                        <option value="quantity-desc">Quantité décroissante</option>
+                    </select>
+                </div>
+            </section>
+            <!-- liste des plantes -->
+            <section>
+               <!-- titre et nombre de plantes  -->
+                <div class="flex justify-between items-center mb-5">
+
+                    <h2 class="text-xl" font-bold text-green-950>
+                        Toutes les plantes
+                    </h2>
+
+                    <button 
+                        id="add-plant-btn"
+                        class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-lg">
+                            Ajouter une plante
+                    </button>
+                </div>
+
+                <div
+                    id="plants-container"
+                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                        <!-- les cartes -->
+                </div>
+
+                <div
+                        id="pagination"
+                        class="flex justify-center items-center gap-2 mt-6">
+
+                </div>
+
+                <p 
+                    id="empty-message"
+                    class="hidden text-center text-gray-500 py-10 col-span-full">
+                        Aucune plante trouvée
+
+                </p>
+            </section>
+
+            <!-- Modal d'ajout et modification -->
+            <div id="plant-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+
+                <div class="bg-green-100 rounded-xl p-6 w-full max-w-2xl">
+
+                    <h2
+                        id="modal-title"
+                        class="text-2xl font-bold mb-5">
+                        Ajouter une plante
+                    </h2>
+
+                    <form 
+                        id="plant-form"
+                        class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <div>
+                            <label for="plant-name">Nom de la plante</label>
+                            <input type="text" id="plant-name" class="border rounded-lg p-2 w-full" >
+                            <p id="error-name" class="text-red-500 text-sm"></p>
+                        </div>
+
+                        <div>
+                            <label for="scientific-name">Nom scientifique</label>
+                            <input type="text" id="scientific-name" class="border rounded-lg p-2 w-full">
+                        </div>
+
+                        <div>
+                            <label for="plant-category">Catégorie</label>
+                            <select id="plant-category" class="border rounded-lg p-2 w-full" >
+                                <option value="">Choisir une catégorie</option>
+                                <option value="Aromatique">Aromatique</option>
+                                <option value="Plante d'intérieur">Plante d'intérieur</option>
+                                <option value="Arbre fruitier">Arbre fruitier</option>
+                                <option value="Succulente">Succulente</option>
+                                <option value="Plante ornementale">Plante ornementale</option>
+                            </select>
+                            <p id="error-category" class="text-red-500 text-sm"></p>
+                        </div>
+
+                        <div>
+                            <label for="plant-exposition">Exposition</label>
+                            <input type="text" id="plant-exposition" class="border rounded-lg p-2 w-full">
+                            <p id="error-exposition" class="text-red-500 text-sm"></p>
+                        </div>
+
+                        <div>
+                            <label for="plan-quantity">Quantité</label>
+                            <input type="number" id="plant-quantity" class="border rounded-lg p-2 w-full">
+                            <p id="error-quantity" class="text-red-500 text-sm"></p>
+                        </div>
+
+                        <div>
+                            <label for="plan-price">Price DH</label>
+                            <input type="number" id="plant-price" class="border rounded-lg p-2 w-full">
+                            <p id="error-price" class="text-red-500 text-sm"></p>
+                        </div>
+
+                        <div>
+                            <label for="plant-image">URL de l'image</label>
+                            <input type="text" id="plant-image" class="border rounded-lg p-2 w-full">
+                            <p id="error-image" class="text-red-500 text-sm"></p>
+                        </div>
+
+                        <!-- butons -->
+                        <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+                            <button 
+                                type="button" 
+                                id="close-modal-btn"
+                                class="bg-blue-500 px-4 py-2 rounded-lg">
+                                Annuler
+                            </button>
+
+                            <button 
+                                type="submit" 
+                                class="bg-blue-500 px-4 py-2 rounded-lg">
+                                Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+<script type="module" src="./js/recherche.js"></script>
+<script type="module" src="./js/meteo.js"></script>
+
+</body>
+</html>
