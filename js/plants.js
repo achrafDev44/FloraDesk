@@ -123,10 +123,16 @@ export function displayPlants(donnees, page, size) {
     plantsDiplay.forEach(plant =>{
         container.innerHTML += `
             <div class="bg-white rounded-xl shadow-sm overflow-hidden">
-                <img 
-                    src="${plant.image}"
-                    alt="${plant.name}"
-                    class="w-full h-32 object-cover">
+                <div class = "relative">            
+                    <img 
+                        src="${plant.image}"
+                        alt="${plant.name}"
+                        class="w-full h-32 object-cover">
+                    ${plant.quantity <= 5 ? `
+                        <span class ="absolute top-3 right-3 bg-red-100 text-red-700 px-3 py-1 rounded-full text-sm font-bold">
+                            Stock critique
+                        </span>    
+                    `: ""}    
 
                 <div class="p-3">
                     <h3 class="text-base font-bold text-green-950 mb-1">

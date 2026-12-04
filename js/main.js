@@ -16,4 +16,7 @@ const totalValue = plants.reduce((total, plant)=>{
 },0)
 document.getElementById("total-value").textContent = totalValue + " DH";
 
+// calculer le nombre de plantes en stock critique
+const criticalPlants = plants.filter(plant => Number(plant.quantity)<=5).length;
+document.getElementById("critical-stock").textContent = `${criticalPlants} Plantes en stock critique`;
 

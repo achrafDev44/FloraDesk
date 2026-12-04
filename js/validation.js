@@ -1,7 +1,7 @@
 const regexNom = /^[A-Za-zÀ-ÖØ-öø-ÿ][A-Za-zÀ-ÖØ-öø-ÿ' -]{1,39}$/;
 const regexQuantite = /^\d+$/;
 const regexPrix =/^\d+([.,]\d{1,2})?$/;
-const regxImage = /^https?:\/\/\S+\.(jpe?g|png|webp|gif|svg)$/i;
+const regxImage = /^https?:\/\/\S+$/i;
 
 // function pour verifier
 export function validerPlante(donnees){
@@ -67,7 +67,7 @@ export function validerPlante(donnees){
     }
 
     if (image !== "" && !regxImage.test(image)) {
-        erreurs.image = "Entrer URL commence par https:// ou http:// et finit par extention image"
+        erreurs.image = "Entrer URL commence par https:// ou http:// "
     }
     return erreurs;
 
