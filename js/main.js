@@ -10,4 +10,10 @@ const totalQuantity = plants.reduce((total, plant)=>{
 },0)
 document.getElementById("total-quantity").textContent = totalQuantity;
 
+// calculer la valeur total du stock
+const totalValue = plants.reduce((total, plant)=>{
+    return total + (Number(plant.quantity) * Number(plant.price))
+},0)
+document.getElementById("total-value").textContent = totalValue + " DH";
+
 
