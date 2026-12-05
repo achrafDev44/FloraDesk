@@ -9,15 +9,15 @@
 </head>
 <body class="bg-gray-100">
 
-    <div class="min-h-screen flex">
+    <div class="min-h-screen flex flex-col md:flex-row">
 
-        <aside class="w-64 bg-green-950 text-white min-h-screen p-5">
+        <aside class="w-full md:w-64 bg-green-950 text-white md:min-h-screen p-5">
 
             <div class="bg-green-100 rounded-xl p-2 mb-8">
                 <img
                     src="./images/floradesk-logo.png"
                     alt="Logo FloraDesk" 
-                    class="w-40 mx-auto">
+                    class="w-32 md:w-40 mx-auto">
             </div>
 
             <nav class="flex flex-col gap-3">
@@ -34,11 +34,11 @@
 
         </aside>
 
-        <main class="flex-1 p-6">
+        <main class="w-full flex-1 min-w-0 p-4 md:p-6">
 
             <header class="bg-white rounded-xl shadow-sm p-4 flex justify-between items-center mb-6">
 
-                <h1 class="text-2xl font-bold text-green-950">
+                <h1 class="text-xl md:text-2xl font-bold text-green-950">
                     Les plantes 
                 </h1>
 
@@ -48,7 +48,7 @@
 
             </header>
 
-            <section class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <section class="bg-white rounded-xl shadow-sm p-4 md:p-6 mb-6">
 
                 <h2 class="text-xl font-bold text-green-950 mb-4">
                     Météo de la ville
@@ -82,13 +82,13 @@
 
             </section>
             <!-- Recherche et Filtres des plantes -->
-            <section class="bg-white rounded-xl shadow-sm p-6 mb-6">
+            <section class="bg-white rounded-xl shadow-sm p-4 md:p-6 mb-6">
 
                 <h2 class="text-xl font-bold text-green-950 mb-4">
                     Rechercher une plante
                 </h2>
                 <!-- Bare recherche et filtres -->
-                <div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
 
                     <input 
                         type="text" 
@@ -124,7 +124,7 @@
             <!-- liste des plantes -->
             <section>
                <!-- titre et nombre de plantes  -->
-                <div class="flex justify-between items-center mb-5">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-5">
 
                     <h2 class="text-xl" font-bold text-green-950>
                         Toutes les plantes
@@ -132,7 +132,7 @@
 
                     <button 
                         id="add-plant-btn"
-                        class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-lg">
+                        class="bg-green-700 hover:bg-green-800 text-white px-4 py-2 rounded-lg w-full sm:w-auto">
                             Ajouter une plante
                     </button>
                 </div>
@@ -158,9 +158,9 @@
             </section>
 
             <!-- Modal d'ajout et modification -->
-            <div id="plant-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
+            <div id="plant-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-2 md:p-4 overflow-y-auto">
 
-                <div class="bg-green-100 rounded-xl p-6 w-full max-w-2xl">
+                <div class="bg-green-100 rounded-xl p-4 md:p-6 w-full max-w-2xl">
 
                     <h2
                         id="modal-title"
@@ -221,17 +221,17 @@
                         </div>
 
                         <!-- butons -->
-                        <div class="md:col-span-2 flex justify-end gap-3 mt-4">
+                        <div class="md:col-span-2 flex flex-col-reverse sm:flex-row justify-end gap-3 mt-4">
                             <button 
                                 type="button" 
                                 id="close-modal-btn"
-                                class="bg-blue-500 px-4 py-2 rounded-lg">
+                                class="bg-blue-500 px-4 py-2 rounded-lg w-full sm:w-auto">
                                 Annuler
                             </button>
 
                             <button 
                                 type="submit" 
-                                class="bg-blue-500 px-4 py-2 rounded-lg">
+                               class="bg-blue-500 px-4 py-2 rounded-lg w-full sm:w-auto">
                                 Enregistrer
                             </button>
                         </div>
